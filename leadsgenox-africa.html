@@ -1,0 +1,3006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LeadsGenox Africa — AI-powered lead intelligence platform built for African markets. Discover, score, enrich, and convert high-intent business leads across 54 African markets." />
+  <meta name="keywords" content="lead generation Africa, AI lead scoring, business intelligence Nigeria, WhatsApp lead delivery, African B2B leads" />
+  <meta property="og:title" content="LeadsGenox Africa — AI-Powered African Lead Intelligence" />
+  <meta property="og:description" content="Africa's first native AI lead intelligence platform. Discover, score, and convert high-intent business leads." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>LeadsGenox Africa — AI-Powered African Lead Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────── */
+    :root {
+      --bg-base:        #060A12;
+      --bg-surface:     #0C1220;
+      --bg-card:        rgba(255,255,255,0.034);
+      --bg-card-hover:  rgba(255,255,255,0.055);
+      --border:         rgba(255,255,255,0.07);
+      --border-hover:   rgba(255,255,255,0.14);
+      --border-glow:    rgba(245,166,35,0.25);
+      --gold:           #F5A623;
+      --gold-light:     #FFB83A;
+      --gold-dim:       #C8861A;
+      --gold-glow:      rgba(245,166,35,0.15);
+      --teal:           #00C9B1;
+      --teal-dim:       rgba(0,201,177,0.12);
+      --orange:         #FF8C42;
+      --purple:         #8B74FF;
+      --text-primary:   #EDF1FA;
+      --text-secondary: #8A9BB8;
+      --text-muted:     #4A5870;
+      --radius-xs:      4px;
+      --radius-sm:      6px;
+      --radius-md:      12px;
+      --radius-lg:      20px;
+      --radius-xl:      32px;
+      --radius-full:    9999px;
+      --font-display:   'Bebas Neue', sans-serif;
+      --font-body:      'Inter', sans-serif;
+      --font-serif:     'Noto Serif', serif;
+      --shadow-sm:      0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md:      0 8px 32px rgba(0,0,0,0.4);
+      --shadow-lg:      0 20px 60px rgba(0,0,0,0.5);
+      --shadow-gold:    0 14px 36px rgba(245,166,35,0.3);
+      --transition-fast: 0.2s cubic-bezier(0.4,0,0.2,1);
+      --transition-base: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --transition-slow: 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── LIGHT THEME (DAY MODE) ───────────────────────────── */
+    [data-theme="light"] {
+      --bg-base:        #F7F8FC;
+      --bg-surface:     #FFFFFF;
+      --bg-card:        rgba(0,0,0,0.03);
+      --bg-card-hover:  rgba(0,0,0,0.055);
+      --border:         rgba(0,0,0,0.08);
+      --border-hover:   rgba(0,0,0,0.16);
+      --border-glow:    rgba(245,166,35,0.3);
+      --gold-glow:      rgba(245,166,35,0.2);
+      --teal-dim:       rgba(0,201,177,0.15);
+      --text-primary:   #1A1D26;
+      --text-secondary: #5A6178;
+      --text-muted:     #9CA3B5;
+      --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md:      0 8px 32px rgba(0,0,0,0.08);
+      --shadow-lg:      0 20px 60px rgba(0,0,0,0.1);
+      --shadow-gold:    0 14px 36px rgba(245,166,35,0.2);
+    }
+    [data-theme="light"] body { background: var(--bg-base); color: var(--text-primary); }
+    [data-theme="light"] ::selection { background: rgba(245,166,35,0.2); color: #1A1D26; }
+    [data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg-base); }
+    [data-theme="light"] ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+    [data-theme="light"] body::after { opacity: 0.015; }
+    [data-theme="light"] #grid-canvas { opacity: 0.08; }
+    [data-theme="light"] nav { background: rgba(247,248,252,0.88); border-bottom-color: var(--border); }
+    [data-theme="light"] .hero-ambient { background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%); }
+    [data-theme="light"] .hero-ambient-2 { background: radial-gradient(circle, rgba(0,201,177,0.04) 0%, transparent 70%); }
+    [data-theme="light"] .hero-card-main { background: rgba(255,255,255,0.7); border-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .float-card { background: rgba(255,255,255,0.92); border-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .quote-card { background: rgba(255,255,255,0.7); border-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .step-card { background: var(--bg-surface); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .step-card:hover { background: rgba(245,166,35,0.03); }
+    [data-theme="light"] .step-connector { background: var(--bg-surface); }
+    [data-theme="light"] .module-card { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .module-card.featured { background: linear-gradient(135deg, rgba(245,166,35,0.04) 0%, rgba(245,166,35,0.01) 100%); border-color: rgba(245,166,35,0.15); }
+    [data-theme="light"] .testimonial-card { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .user-tile { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .user-tile.enterprise { background: linear-gradient(135deg, rgba(0,201,177,0.04) 0%, transparent 100%); border-color: rgba(0,201,177,0.12); }
+    [data-theme="light"] .price-card { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .price-card.active { background: linear-gradient(180deg, rgba(245,166,35,0.06) 0%, rgba(245,166,35,0.01) 100%); border-color: rgba(245,166,35,0.3); }
+    [data-theme="light"] .adv-card { background: var(--bg-surface); }
+    [data-theme="light"] .adv-card:hover { background: rgba(245,166,35,0.04); }
+    [data-theme="light"] .advantage-grid { background: rgba(0,0,0,0.06); }
+    [data-theme="light"] .roadmap-content { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .roadmap-dot { background: var(--bg-surface); }
+    [data-theme="light"] .metric-card { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .arch-layer { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .arch-component { background: rgba(0,0,0,0.015); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .comparison-table th { background: rgba(0,0,0,0.03); }
+    [data-theme="light"] .comparison-table td { background: var(--bg-surface); }
+    [data-theme="light"] .mobile-drawer { background: rgba(247,248,252,0.98); }
+    [data-theme="light"] #loader { background: var(--bg-base); }
+    [data-theme="light"] .problem-stat { background: rgba(255,255,255,0.6); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .market-pill { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .market-pill:hover { background: rgba(0,0,0,0.05); }
+    [data-theme="light"] .module-features li { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .price-features li { border-bottom-color: rgba(0,0,0,0.04); }
+    [data-theme="light"] .price-cta.soon-cta { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .faq-icon { border-color: rgba(0,0,0,0.1); }
+    [data-theme="light"] .nav-hamburger span { background: var(--text-primary); }
+    [data-theme="light"] .cta-inner { background: linear-gradient(135deg, rgba(245,166,35,0.06) 0%, rgba(0,201,177,0.02) 100%); border-color: rgba(245,166,35,0.15); }
+    [data-theme="light"] .cta-inner::after { background: radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%); }
+    [data-theme="light"] .beta-banner { background: linear-gradient(135deg, rgba(245,166,35,0.08) 0%, rgba(245,166,35,0.02) 100%); border-color: rgba(245,166,35,0.18); }
+    [data-theme="light"] footer { background: var(--bg-surface); border-top-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .footer-badge { border-color: rgba(0,0,0,0.1); }
+    [data-theme="light"] .nav-badge { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.2); }
+    [data-theme="light"] .problem-item { border-bottom-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .problem-icon { background: rgba(245,166,35,0.06); border-color: rgba(245,166,35,0.12); }
+    [data-theme="light"] .module-arrow { background: rgba(245,166,35,0.06); border-color: rgba(245,166,35,0.15); }
+    [data-theme="light"] .lead-item { border-bottom-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] .score-badge.hot { background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.2); }
+    [data-theme="light"] .score-badge.warm { background: rgba(255,140,66,0.1); border-color: rgba(255,140,66,0.2); }
+    [data-theme="light"] .score-badge.cold { background: rgba(0,201,177,0.08); border-color: rgba(0,201,177,0.18); }
+    [data-theme="light"] .metric-bar { background: rgba(0,0,0,0.06); }
+    [data-theme="light"] .faq-item { border-bottom-color: rgba(0,0,0,0.06); }
+    [data-theme="light"] #cookie-banner { background: rgba(247,248,252,0.96); border-top-color: rgba(0,0,0,0.08); }
+    [data-theme="light"] .cookie-banner { background: rgba(247,248,252,0.96); border-top-color: rgba(0,0,0,0.08); }
+
+    /* ─── THEME TOGGLE BUTTON ─────────────────────────────── */
+    .theme-toggle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: 16px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      padding: 0;
+      line-height: 1;
+    }
+    .theme-toggle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245,166,35,0.06);
+    }
+    .theme-toggle svg { width: 18px; height: 18px; fill: currentColor; transition: transform var(--transition-base); }
+    .theme-toggle:hover svg { transform: rotate(30deg); }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+    /* ─── TEXT LOGO (NO ICON) ──────────────────────────────── */
+    .nav-logo-text-main {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--text-primary);
+      transition: color var(--transition-base);
+    }
+    .nav-logo-text-main .gold { color: var(--gold); }
+
+    /* ─── RESET & BASE ───────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    ::selection { background: rgba(245,166,35,0.28); color: #fff; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 4px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+    ul, ol { list-style: none; }
+
+    /* ─── SKIP LINK (Accessibility) ──────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 9999;
+      padding: 12px 24px;
+      background: var(--gold);
+      color: #060A12;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      transition: top var(--transition-fast);
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ─── LOADING SCREEN ─────────────────────────────────── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 42px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .loader-bar-track {
+      width: 200px;
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      border-radius: 3px;
+      animation: loaderProgress 1.8s ease forwards;
+    }
+    @keyframes loaderProgress {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    /* ─── SCROLL PROGRESS ────────────────────────────────── */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      z-index: 999;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── GRID CANVAS BACKGROUND ────────────────────────── */
+    #grid-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────────── */
+    .wrapper { position: relative; z-index: 2; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 120px 0; position: relative; }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0;
+      backdrop-filter: blur(24px) saturate(1.6);
+      -webkit-backdrop-filter: blur(24px) saturate(1.6);
+      background: rgba(6,10,18,0.82);
+      border-bottom: 1px solid transparent;
+      transition: all var(--transition-base);
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold), #E8930C);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: #060A12;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-logo-sub {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-center a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+    .nav-center a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width var(--transition-base);
+    }
+    .nav-center a:hover { color: var(--text-primary); }
+    .nav-center a:hover::after { width: 100%; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(245,166,35,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(245,166,35,0.25);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: #060A12 !important;
+      font-weight: 700 !important;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 13px !important;
+      transition: all var(--transition-fast) !important;
+      letter-spacing: 0.01em;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); box-shadow: var(--shadow-gold); }
+    /* Mobile Menu */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all var(--transition-base);
+    }
+    .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-drawer {
+      position: fixed;
+      top: 68px;
+      left: 0; right: 0;
+      bottom: 0;
+      background: rgba(6,10,18,0.98);
+      backdrop-filter: blur(24px);
+      z-index: 99;
+      padding: 32px 24px;
+      transform: translateX(100%);
+      transition: transform var(--transition-base);
+      overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a {
+      display: block;
+      padding: 16px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition-fast);
+    }
+    .mobile-drawer a:hover { color: var(--gold); }
+    .mobile-drawer .nav-cta-mobile {
+      display: inline-block;
+      margin-top: 24px;
+      background: var(--gold);
+      color: #060A12;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      padding-bottom: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-ambient {
+      position: absolute;
+      width: 1000px; height: 1000px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      top: -250px; right: -350px;
+      pointer-events: none;
+      transition: transform 0.15s ease-out;
+    }
+    .hero-ambient-2 {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,201,177,0.05) 0%, transparent 70%);
+      bottom: -150px; left: -250px;
+      pointer-events: none;
+      transition: transform 0.15s ease-out;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding-bottom: 80px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--gold);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(62px, 7.5vw, 96px);
+      line-height: 0.92;
+      letter-spacing: 0.015em;
+      margin-bottom: 28px;
+    }
+    h1 .line-gold { color: var(--gold); }
+    h1 .line-teal { color: var(--teal); }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), #E8930C);
+      color: #060A12;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: all var(--transition-base);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.04); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 0;
+      border: none;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+    .btn-ghost:hover { color: var(--gold); }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+      font-weight: 500;
+    }
+    /* Hero Visual */
+    .hero-visual { position: relative; }
+    .hero-card-main {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      animation: floatMain 6s ease-in-out infinite;
+    }
+    @keyframes floatMain {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 24px; right: 24px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hcm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .hcm-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hcm-live {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulseTeal 2s infinite;
+    }
+    @keyframes pulseTeal {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,201,177,0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(0,201,177,0); }
+    }
+    .lead-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s ease;
+    }
+    .lead-item:last-child { border-bottom: none; }
+    .lead-avatar {
+      width: 38px; height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .lead-info { flex: 1; min-width: 0; }
+    .lead-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lead-detail { font-size: 11px; color: var(--text-muted); }
+    .lead-score { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .score-val { font-family: var(--font-display); font-size: 24px; line-height: 1; }
+    .score-hot { color: var(--gold); }
+    .score-warm { color: var(--orange); }
+    .score-cold { color: var(--teal); }
+    .score-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+    .hot { background: rgba(245,166,35,0.15); color: var(--gold); border: 1px solid rgba(245,166,35,0.3); }
+    .warm { background: rgba(255,140,66,0.15); color: var(--orange); border: 1px solid rgba(255,140,66,0.3); }
+    .cold { background: rgba(0,201,177,0.1); color: var(--teal); border: 1px solid rgba(0,201,177,0.25); }
+    .float-card {
+      position: absolute;
+      background: rgba(12,18,32,0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      font-size: 12px;
+      z-index: 5;
+    }
+    .float-card-1 { top: -22px; right: -20px; animation: floatSub1 7s ease-in-out infinite; }
+    @keyframes floatSub1 {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-14px) rotate(0deg); }
+    }
+    .float-card-2 { bottom: -22px; left: -24px; animation: floatSub2 8s ease-in-out infinite; }
+    @keyframes floatSub2 {
+      0%, 100% { transform: translateY(0) rotate(1.5deg); }
+      50% { transform: translateY(-10px) rotate(0deg); }
+    }
+    .fc-label { font-size: 10px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .fc-val { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--gold); }
+    .fc-sub { font-size: 10px; color: var(--teal); margin-top: 3px; font-weight: 600; }
+
+    /* ─── SECTION COMMON ─────────────────────────────────── */
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .section-eyebrow .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    h2 .accent { color: var(--gold); }
+    h2 .teal { color: var(--teal); }
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 64px;
+    }
+    .section-center { text-align: center; }
+    .section-center .section-eyebrow { justify-content: center; }
+    .section-center .section-subtitle { margin-left: auto; margin-right: auto; }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ─── TRUST / SOCIAL PROOF ──────────────────────────── */
+    #trust {
+      padding: 64px 0;
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .trust-logo {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-muted);
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+      transition: opacity var(--transition-base);
+      white-space: nowrap;
+    }
+    .trust-logo:hover { opacity: 0.8; }
+    .trust-logo span { color: var(--gold); }
+
+    /* ─── PROBLEM ─────────────────────────────────────────── */
+    #problem { background: var(--bg-base); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .problem-list { margin-top: 8px; }
+    .problem-item {
+      display: flex;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .problem-item.visible { opacity: 1; transform: none; }
+    .problem-icon {
+      width: 46px; height: 46px;
+      border-radius: 11px;
+      background: rgba(245,166,35,0.06);
+      border: 1px solid rgba(245,166,35,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .problem-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
+    .problem-text p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .problem-right { position: sticky; top: 100px; }
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 80px;
+      color: var(--gold);
+      opacity: 0.25;
+      line-height: 0.7;
+      margin-bottom: 16px;
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-primary);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+    .quote-source { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    .market-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .market-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .market-pill:hover { border-color: var(--border-hover); background: rgba(255,255,255,0.05); }
+    .market-pill .pip { width: 6px; height: 6px; border-radius: 50%; }
+    .problem-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .problem-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+    .problem-stat-val { font-family: var(--font-display); font-size: 36px; color: var(--gold); line-height: 1; }
+    .problem-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+
+    /* ─── HOW IT WORKS ────────────────────────────────────── */
+    #how-it-works {
+      background: var(--bg-surface);
+      position: relative;
+      overflow: hidden;
+    }
+    #how-it-works::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .step-card {
+      background: var(--bg-surface);
+      padding: 48px 40px;
+      position: relative;
+      transition: background var(--transition-base);
+      border: 1px solid var(--border);
+    }
+    .step-card:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+    .step-card:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+    .step-card:hover { background: rgba(245,166,35,0.025); }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 80px;
+      line-height: 1;
+      color: rgba(245,166,35,0.06);
+      position: absolute;
+      top: 18px; right: 24px;
+      letter-spacing: 0.02em;
+      transition: color var(--transition-base);
+    }
+    .step-card:hover .step-num { color: rgba(245,166,35,0.12); }
+    .step-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: rgba(245,166,35,0.06);
+      border: 1px solid rgba(245,166,35,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 28px;
+      transition: all var(--transition-base);
+    }
+    .step-card:hover .step-icon-wrap {
+      background: rgba(245,166,35,0.12);
+      border-color: rgba(245,166,35,0.3);
+      box-shadow: 0 0 30px rgba(245,166,35,0.1);
+    }
+    .step-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.2px; }
+    .step-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
+    .step-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      transform: translateY(-50%);
+      width: 32px; height: 32px;
+      background: var(--bg-surface);
+      border: 2px solid rgba(245,166,35,0.3);
+      border-radius: 50%;
+      z-index: 10;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ─── MODULES ─────────────────────────────────────────── */
+    #modules { background: var(--bg-base); }
+    .modules-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .mod-tab {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      letter-spacing: 0.02em;
+    }
+    .mod-tab:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .mod-tab.active {
+      background: rgba(245,166,35,0.1);
+      border-color: rgba(245,166,35,0.3);
+      color: var(--gold);
+    }
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-base);
+      cursor: default;
+    }
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(245,166,35,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .module-card:hover {
+      border-color: rgba(245,166,35,0.2);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .module-card:hover::before { opacity: 1; }
+    .module-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(245,166,35,0.05) 0%, rgba(245,166,35,0.01) 100%);
+      border-color: rgba(245,166,35,0.15);
+    }
+    .module-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(245,166,35,0.2);
+      background: rgba(245,166,35,0.07);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 20px;
+    }
+    .module-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+    .module-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+      position: relative;
+      z-index: 1;
+    }
+    .module-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .module-features {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .module-features li {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+    .module-arrow {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: rgba(245,166,35,0.06);
+      border: 1px solid rgba(245,166,35,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all var(--transition-base);
+    }
+    .module-card:hover .module-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────── */
+    #testimonials { background: var(--bg-surface); overflow: hidden; }
+    .testimonials-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      position: relative;
+      transition: all var(--transition-base);
+    }
+    .testimonial-card:hover { border-color: rgba(245,166,35,0.2); transform: translateY(-2px); }
+    .testimonial-stars { display: flex; gap: 2px; margin-bottom: 16px; color: var(--gold); font-size: 14px; }
+    .testimonial-text { font-size: 14px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(245,166,35,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 13px; font-weight: 700; }
+    .testimonial-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .testimonial-quote-mark {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: var(--font-serif);
+      font-size: 60px;
+      color: var(--gold);
+      opacity: 0.08;
+      line-height: 1;
+    }
+
+    /* ─── TARGET USERS ────────────────────────────────────── */
+    #users { background: var(--bg-base); }
+    .users-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .users-left { position: sticky; top: 100px; }
+    .users-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .user-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: all var(--transition-base);
+    }
+    .user-tile:hover { border-color: rgba(245,166,35,0.18); background: rgba(245,166,35,0.02); }
+    .user-tile.enterprise {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(0,201,177,0.04) 0%, transparent 100%);
+      border-color: rgba(0,201,177,0.12);
+    }
+    .user-emoji { font-size: 28px; margin-bottom: 14px; display: block; }
+    .user-category { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .user-tile h4 { font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+    .user-tile p { font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
+    .user-list { list-style: none; margin-top: 14px; }
+    .user-list li { font-size: 12px; color: var(--text-secondary); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+    .user-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .enterprise-divider { width: 1px; height: 80px; background: var(--border); align-self: center; }
+
+    /* ─── PRICING ─────────────────────────────────────────── */
+    #pricing { background: var(--bg-surface); }
+    .beta-banner {
+      background: linear-gradient(135deg, rgba(245,166,35,0.1) 0%, rgba(245,166,35,0.03) 100%);
+      border: 1px solid rgba(245,166,35,0.2);
+      border-radius: var(--radius-md);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .beta-icon { font-size: 22px; }
+    .beta-text { font-size: 13px; color: var(--text-secondary); flex: 1; line-height: 1.6; }
+    .beta-text strong { color: var(--gold); font-weight: 700; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 24px;
+      position: relative;
+      transition: all var(--transition-base);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.active {
+      border-color: rgba(245,166,35,0.35);
+      background: linear-gradient(180deg, rgba(245,166,35,0.06) 0%, rgba(245,166,35,0.01) 100%);
+      box-shadow: 0 0 50px rgba(245,166,35,0.06);
+    }
+    .price-card.active::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 20%; right: 20%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .price-card.inactive { opacity: 0.5; }
+    .price-card.inactive:hover { opacity: 0.7; }
+    .price-status {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+    .status-active { background: rgba(0,201,177,0.1); color: var(--teal); border: 1px solid rgba(0,201,177,0.2); }
+    .status-soon { background: rgba(255,255,255,0.03); color: var(--text-muted); border: 1px solid var(--border); }
+    .price-tier { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+    .price-val { font-family: var(--font-display); font-size: 36px; line-height: 1; color: var(--gold); margin-bottom: 4px; }
+    .price-val.free { color: var(--teal); }
+    .price-period { font-size: 11px; color: var(--text-muted); margin-bottom: 24px; }
+    .price-features { list-style: none; flex: 1; }
+    .price-features li {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .price-features li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 10px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .price-features li.disabled { color: var(--text-muted); }
+    .price-features li.disabled::before { content: '—'; color: var(--text-muted); }
+    .price-cta {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all var(--transition-fast);
+    }
+    .price-cta.active-cta { background: var(--gold); color: #060A12; }
+    .price-cta.active-cta:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: var(--shadow-gold); }
+    .price-cta.soon-cta { background: rgba(255,255,255,0.03); color: var(--text-muted); border: 1px solid var(--border); cursor: not-allowed; }
+
+    /* ─── COMPETITIVE ADVANTAGE ───────────────────────────── */
+    #advantage { background: var(--bg-base); }
+    .advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .adv-card {
+      background: var(--bg-base);
+      padding: 40px 28px;
+      text-align: center;
+      transition: background var(--transition-base);
+      position: relative;
+    }
+    .adv-card:hover { background: rgba(245,166,35,0.03); }
+    .adv-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 30%; right: 30%; height: 2px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .adv-card:hover::after { opacity: 1; }
+    .adv-icon { font-size: 32px; margin-bottom: 18px; display: block; }
+    .adv-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 10px; line-height: 1.4; }
+    .adv-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ─── COMPARISON TABLE ────────────────────────────────── */
+    .comparison-wrap { margin-top: 64px; }
+    .comparison-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px 20px;
+      text-align: left;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th {
+      background: var(--bg-surface);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .comparison-table th.highlight { color: var(--gold); background: rgba(245,166,35,0.05); }
+    .comparison-table td { background: var(--bg-base); color: var(--text-secondary); }
+    .comparison-table td.highlight { background: rgba(245,166,35,0.02); }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .check-yes { color: var(--teal); font-weight: 700; }
+    .check-no { color: var(--text-muted); }
+    .check-partial { color: var(--orange); }
+
+    /* ─── ROADMAP ─────────────────────────────────────────── */
+    #roadmap { background: var(--bg-surface); }
+    .roadmap-track { position: relative; padding: 0; }
+    .roadmap-track::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(245,166,35,0.2) 10%, rgba(245,166,35,0.2) 90%, transparent);
+      transform: translateX(-50%);
+    }
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 64px;
+      position: relative;
+    }
+    .roadmap-item:nth-child(even) .roadmap-content { order: 2; }
+    .roadmap-item:nth-child(even) .roadmap-phase { order: 1; text-align: right; }
+    .roadmap-dot {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px; height: 52px;
+      background: var(--bg-surface);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--gold);
+      z-index: 4;
+      box-shadow: 0 0 30px rgba(245,166,35,0.15);
+    }
+    .roadmap-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      transition: all var(--transition-base);
+    }
+    .roadmap-content:hover { border-color: rgba(245,166,35,0.2); transform: translateY(-2px); }
+    .roadmap-content h3 { font-size: 17px; font-weight: 800; margin-bottom: 16px; }
+    .roadmap-feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .roadmap-feature-list li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .roadmap-feature-list li::before {
+      content: '';
+      width: 18px; height: 18px;
+      border-radius: 5px;
+      background: rgba(245,166,35,0.08);
+      border: 1px solid rgba(245,166,35,0.15);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rf-done li::before { background: rgba(0,201,177,0.1); border-color: rgba(0,201,177,0.25); }
+    .roadmap-phase { display: flex; flex-direction: column; gap: 10px; }
+    .phase-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .phase-title { font-family: var(--font-display); font-size: 48px; line-height: 1; color: var(--gold); opacity: 0.12; }
+    .phase-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--teal); }
+
+    /* ─── METRICS ─────────────────────────────────────────── */
+    #metrics { background: var(--bg-base); }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-base);
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .metric-card:hover { border-color: rgba(245,166,35,0.18); }
+    .metric-card:hover::before { opacity: 1; }
+    .metric-icon { font-size: 22px; margin-bottom: 16px; }
+    .metric-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+    .metric-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .metric-bar { height: 3px; background: var(--border); border-radius: 3px; margin-top: 20px; overflow: hidden; }
+    .metric-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      border-radius: 3px;
+      transition: width 1.5s ease;
+    }
+
+    /* ─── ARCHITECTURE ────────────────────────────────────── */
+    #architecture { background: var(--bg-surface); }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .arch-layer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+    .arch-layer-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .arch-component {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.015);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+    }
+    .arch-component:hover { border-color: rgba(245,166,35,0.2); color: var(--text-primary); background: rgba(255,255,255,0.03); }
+    .arch-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── FAQ ─────────────────────────────────────────────── */
+    #faq { background: var(--bg-base); }
+    .faq-list { max-width: 780px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+    .faq-question:hover { color: var(--gold); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all var(--transition-base);
+    }
+    .faq-item.open .faq-icon {
+      background: rgba(245,166,35,0.1);
+      border-color: rgba(245,166,35,0.3);
+      color: var(--gold);
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 22px; }
+    .faq-answer p { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+
+    /* ─── CTA ─────────────────────────────────────────────── */
+    #cta { background: var(--bg-base); padding: 120px 0; }
+    .cta-inner {
+      background: linear-gradient(135deg, rgba(245,166,35,0.08) 0%, rgba(0,201,177,0.03) 100%);
+      border: 1px solid rgba(245,166,35,0.18);
+      border-radius: var(--radius-xl);
+      padding: 88px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 15%; right: 15%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .cta-inner::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,166,35,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner h2 { max-width: 700px; margin: 0 auto 20px; font-size: clamp(44px, 5vw, 68px); }
+    .cta-inner p { font-size: 16px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 48px; line-height: 1.8; }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .cta-note { margin-top: 28px; font-size: 12px; color: var(--text-muted); letter-spacing: 0.03em; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 13px; color: var(--text-muted); line-height: 1.8; margin-top: 16px; max-width: 280px; }
+    .footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: var(--text-secondary); transition: color var(--transition-fast); }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text-muted); }
+    .footer-bottom .gold { color: var(--gold); font-weight: 600; }
+    .footer-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ─── BACK TO TOP ─────────────────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #060A12;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all var(--transition-base);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+    }
+    #back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back-to-top:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ─── COOKIE BANNER ───────────────────────────────────── */
+    #cookie-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(12,18,32,0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 18px 24px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      transition: all var(--transition-slow);
+    }
+    #cookie-banner.hidden { transform: translateY(100%); opacity: 0; visibility: hidden; }
+    .cookie-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+    .cookie-text a { color: var(--gold); text-decoration: underline; }
+    .cookie-btn {
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .cookie-accept { background: var(--gold); color: #060A12; }
+    .cookie-accept:hover { background: var(--gold-light); }
+    .cookie-decline { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+    .cookie-decline:hover { border-color: var(--border-hover); }
+
+    /* ─── UTILITIES ───────────────────────────────────────── */
+    .text-gold { color: var(--gold); }
+    .text-teal { color: var(--teal); }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ─── REDUCED MOTION ──────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .fade-in { opacity: 1; transform: none; }
+      .problem-item { opacity: 1; transform: none; }
+    }
+
+    /* ─── THEME TRANSITION ───────────────────────────────── */
+    section, nav, footer, .hero-card-main, .float-card, .quote-card,
+    .step-card, .module-card, .testimonial-card, .user-tile,
+    .price-card, .adv-card, .roadmap-content, .metric-card,
+    .arch-layer, .problem-stat, .market-pill, .mobile-drawer,
+    .cta-inner, .beta-banner, .faq-item, .theme-toggle,
+    .cookie-btn, #cookie-banner, #loader, .nav-badge {
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner, .problem-grid, .users-layout { grid-template-columns: 1fr; }
+      .modules-grid, .pricing-grid, .advantage-grid { grid-template-columns: 1fr 1fr; }
+      .module-card.featured { grid-column: span 1; }
+      .roadmap-track::before { display: none; }
+      .roadmap-item { grid-template-columns: 1fr; gap: 24px; }
+      .roadmap-item:nth-child(even) .roadmap-content { order: 1; }
+      .roadmap-item:nth-child(even) .roadmap-phase { order: 2; text-align: left; }
+      .roadmap-dot { display: none; }
+      .arch-grid { grid-template-columns: 1fr 1fr; }
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+      .step-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+      .step-connector { display: none; }
+      .hero-visual { display: none; }
+      .testimonials-track { grid-template-columns: 1fr 1fr; }
+      .comparison-wrap { overflow-x: auto; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 80px 0; }
+      .nav-center { display: none; }
+      .nav-hamburger { display: flex; }
+      .modules-grid, .pricing-grid, .advantage-grid, .arch-grid, .metrics-grid, .users-right { grid-template-columns: 1fr; }
+      .user-tile.enterprise { grid-template-columns: 1fr; }
+      .enterprise-divider { display: none; }
+      .cta-inner { padding: 48px 28px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      h2 { font-size: 40px; }
+      .testimonials-track { grid-template-columns: 1fr; }
+      .comparison-table { font-size: 11px; }
+      .trust-logos { gap: 24px; }
+      .trust-inner { flex-direction: column; gap: 24px; }
+      .problem-stat-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      .hero-stat-num { font-size: 32px; }
+      .beta-banner { flex-direction: column; text-align: center; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .advantage-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Loading Screen -->
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="loader-logo">Leads<span style="color:#F5A623">Genox</span></div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <canvas id="grid-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-logo">
+        <div>
+          <div class="nav-logo-text-main">Leads<span class="gold">Genox</span> Africa</div>
+          <div class="nav-logo-sub">by Orkadima AfriTech Ltd</div>
+        </div>
+      </div>
+      <div class="nav-center">
+        <a href="#problem">Problem</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#modules">Platform</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+        </button>
+        <span class="nav-badge">Beta</span>
+        <a href="#cta" class="nav-cta">Get Early Access</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#problem">Problem</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#modules">Platform</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
+    <a href="#cta" class="nav-cta-mobile">Get Early Access</a>
+    <div style="margin-top:24px;display:flex;align-items:center;gap:12px">
+      <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle light/dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
+      </button>
+      <span style="font-size:13px;color:var(--text-secondary)">Toggle Light/Dark Mode</span>
+    </div>
+  </div>
+
+  <div class="wrapper" id="main-content">
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-ambient"></div>
+      <div class="hero-ambient-2"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">Africa's First Native Lead Intelligence Platform</div>
+            <h1>
+              FIND.<br>
+              <span class="line-gold">SCORE.</span><br>
+              <span class="line-teal">CONVERT.</span>
+            </h1>
+            <p class="hero-desc">
+              LeadsGenox Africa is the AI-powered business intelligence platform built for the realities of African markets — covering informal sectors, WhatsApp-first workflows, and Naira-based pricing that works for you.
+            </p>
+            <div class="hero-actions">
+              <a href="#cta" class="btn-primary">
+                <span>Start Free Today</span>
+                <span>→</span>
+              </a>
+              <a href="#how-it-works" class="btn-secondary">
+                <span>See How It Works</span>
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-num" data-count="7">0</div>
+                <div class="hero-stat-label">Product Modules</div>
+              </div>
+              <div>
+                <div class="hero-stat-num" data-count="54">0</div>
+                <div class="hero-stat-label">African Markets</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">AI</div>
+                <div class="hero-stat-label">Intent Scoring</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">₦0</div>
+                <div class="hero-stat-label">To Start Now</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="float-card float-card-1">
+              <div class="fc-label">Leads Today</div>
+              <div class="fc-val">247</div>
+              <div class="fc-sub">↑ 18% from yesterday</div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hcm-header">
+                <div class="hcm-title">Live Lead Feed</div>
+                <div class="hcm-live"><div class="live-dot"></div> LIVE</div>
+              </div>
+              <div class="lead-item">
+                <div class="lead-avatar" style="background:rgba(245,166,35,0.12);color:var(--gold)">TF</div>
+                <div class="lead-info">
+                  <div class="lead-name">TechFoundry Lagos</div>
+                  <div class="lead-detail">SaaS · Lagos Island · LinkedIn</div>
+                </div>
+                <div class="lead-score">
+                  <div class="score-val score-hot">94</div>
+                  <div class="score-badge hot">HOT</div>
+                </div>
+              </div>
+              <div class="lead-item">
+                <div class="lead-avatar" style="background:rgba(255,140,66,0.12);color:var(--orange)">AS</div>
+                <div class="lead-info">
+                  <div class="lead-name">Afro Style Boutique</div>
+                  <div class="lead-detail">Fashion · Abuja · Instagram</div>
+                </div>
+                <div class="lead-score">
+                  <div class="score-val score-warm">77</div>
+                  <div class="score-badge warm">WARM</div>
+                </div>
+              </div>
+              <div class="lead-item">
+                <div class="lead-avatar" style="background:rgba(0,201,177,0.1);color:var(--teal)">GT</div>
+                <div class="lead-info">
+                  <div class="lead-name">GreenTract Farms</div>
+                  <div class="lead-detail">AgriTech · Kano · Google</div>
+                </div>
+                <div class="lead-score">
+                  <div class="score-val score-cold">52</div>
+                  <div class="score-badge cold">WARM</div>
+                </div>
+              </div>
+              <div class="lead-item">
+                <div class="lead-avatar" style="background:rgba(245,166,35,0.12);color:var(--gold)">NE</div>
+                <div class="lead-info">
+                  <div class="lead-name">NovEdge Consulting</div>
+                  <div class="lead-detail">Consulting · PH · LinkedIn</div>
+                </div>
+                <div class="lead-score">
+                  <div class="score-val score-hot">88</div>
+                  <div class="score-badge hot">HOT</div>
+                </div>
+              </div>
+            </div>
+            <div class="float-card float-card-2">
+              <div class="fc-label">Avg. Score</div>
+              <div class="fc-val">81</div>
+              <div class="fc-sub">Intent: High</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TRUST / SOCIAL PROOF -->
+    <section id="trust">
+      <div class="container">
+        <div class="trust-inner">
+          <div class="trust-label">Trusted by teams at</div>
+          <div class="trust-logos">
+            <div class="trust-logo">African<span>Ventures</span></div>
+            <div class="trust-logo">Lagos<span>Tech</span></div>
+            <div class="trust-logo">Naija<span>Growth</span></div>
+            <div class="trust-logo">Afri<span>SaaS</span></div>
+            <div class="trust-logo">Sahara<span>Capital</span></div>
+            <div class="trust-logo">Kobo<span>Labs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="container">
+        <div class="problem-grid">
+          <div class="problem-left">
+            <div class="section-eyebrow"><span class="dot"></span> The Problem</div>
+            <h2>Africa Is <span class="accent">Underserved</span><br>By Existing Tools</h2>
+            <div class="problem-list">
+              <div class="problem-item">
+                <div class="problem-icon">🌍</div>
+                <div class="problem-text">
+                  <h4>No Africa-Specific Data Infrastructure</h4>
+                  <p>Global lead databases lack coverage of African SMEs, informal businesses, and local directories — leaving 80% of the continent's economy invisible.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <div class="problem-icon">💸</div>
+                <div class="problem-text">
+                  <h4>Unaffordable USD Pricing</h4>
+                  <p>Apollo.io, ZoomInfo, and Hunter.io charge in USD, making them cost-prohibitive for Nigerian and African businesses operating in local currencies.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <div class="problem-icon">🏪</div>
+                <div class="problem-text">
+                  <h4>Informal Sector Is Invisible</h4>
+                  <p>More than 65% of African businesses operate in semi-formal or informal sectors — entirely absent from Western B2B intelligence tools.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <div class="problem-icon">📱</div>
+                <div class="problem-text">
+                  <h4>WhatsApp-First Reality Ignored</h4>
+                  <p>African business communication is WhatsApp-native. Existing platforms deliver via email — a channel with poor penetration in the region.</p>
+                </div>
+              </div>
+              <div class="problem-item">
+                <div class="problem-icon">🧠</div>
+                <div class="problem-text">
+                  <h4>No Local Behavioral Intelligence</h4>
+                  <p>Lead scoring models trained on Western data fail to capture African buying signals, expansion patterns, and digital behavior.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="problem-right">
+            <div class="quote-card">
+              <div class="quote-mark">“</div>
+              <p class="quote-text">African businesses deserve intelligence tools built for African realities — not retrofitted global solutions that ignore our languages, our platforms, and our informal economy.</p>
+              <div class="quote-source">Orkadima AfriTech Ltd — Product Vision Statement</div>
+              <div class="market-pills">
+                <div class="market-pill"><span class="pip" style="background:#F5A623"></span> Nigeria</div>
+                <div class="market-pill"><span class="pip" style="background:#00C9B1"></span> Ghana</div>
+                <div class="market-pill"><span class="pip" style="background:#FF8C42"></span> Kenya</div>
+                <div class="market-pill"><span class="pip" style="background:#8B74FF"></span> South Africa</div>
+                <div class="market-pill"><span class="pip" style="background:#F5A623"></span> Egypt</div>
+                <div class="market-pill"><span class="pip" style="background:#00C9B1"></span> +49 Markets</div>
+              </div>
+            </div>
+            <div class="problem-stat-row">
+              <div class="problem-stat">
+                <div class="problem-stat-val">80%</div>
+                <div class="problem-stat-label">Economy Invisible</div>
+              </div>
+              <div class="problem-stat">
+                <div class="problem-stat-val">65%</div>
+                <div class="problem-stat-label">Informal Sector</div>
+              </div>
+              <div class="problem-stat">
+                <div class="problem-stat-val">3x</div>
+                <div class="problem-stat-label">USD Cost Premium</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> How It Works</div>
+          <h2>From Discovery <span class="accent">to Conversion</span><br>in Three Steps</h2>
+          <p class="section-subtitle">Our AI pipeline takes the guesswork out of prospecting, delivering intent-scored, WhatsApp-ready business leads built for your market.</p>
+        </div>
+        <div class="steps-grid fade-in">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon-wrap">🔍</div>
+            <h3>Discover</h3>
+            <p>Our AI crawls LinkedIn, Instagram, Facebook, TikTok, Google Business, and local African directories to surface businesses matching your ideal customer profile — including informal and semi-formal operations.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon-wrap">⚡</div>
+            <h3>Score & Enrich</h3>
+            <p>Every lead is enriched with verified contact data, location, industry, and estimated size — then scored 0–100 using our Africa-native intent engine that reads hiring signals, growth activity, and digital behavior.</p>
+            <div class="step-connector">→</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon-wrap">📲</div>
+            <h3>Deliver & Convert</h3>
+            <p>Hot leads are delivered directly to your WhatsApp Business inbox with AI-generated outreach suggestions, or pushed to your CRM via API integrations. Conversion, simplified.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- MODULES -->
+    <section id="modules">
+      <div class="container">
+        <div class="section-eyebrow"><span class="dot"></span> Platform Modules</div>
+        <h2>Everything You Need<br>to <span class="accent">Win African Markets</span></h2>
+        <p class="section-subtitle">Seven integrated modules working in concert — from raw data ingestion to WhatsApp delivery and CRM synchronization.</p>
+        <div class="modules-tabs">
+          <button class="mod-tab active" data-filter="all">All Modules</button>
+          <button class="mod-tab" data-filter="core">Core</button>
+          <button class="mod-tab" data-filter="intelligence">Intelligence</button>
+          <button class="mod-tab" data-filter="delivery">Delivery</button>
+          <button class="mod-tab" data-filter="developer">Developer</button>
+        </div>
+        <div class="modules-grid">
+          <div class="module-card featured fade-in" data-category="core">
+            <div class="module-tag">Core Engine</div>
+            <span class="module-icon">🧠</span>
+            <h3>AI Lead Discovery Engine</h3>
+            <p>Multi-source intelligence that scours LinkedIn, Instagram, Facebook, TikTok, X, Google Business, and local African directories simultaneously. Industry-based, location-filtered, competitor-audience mapped.</p>
+            <ul class="module-features">
+              <li>Industry-based search</li>
+              <li>Location filtering</li>
+              <li>Competitor mapping</li>
+              <li>Keyword discovery</li>
+              <li>Multi-platform ingestion</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="intelligence">
+            <div class="module-tag">Intelligence</div>
+            <span class="module-icon">🎯</span>
+            <h3>Intent Scoring Engine</h3>
+            <p>AI scoring trained on African market signals — hiring activity, advertising spend, expansion announcements, and social spikes — outputting a 0–100 score per lead.</p>
+            <ul class="module-features">
+              <li>0–100 score</li>
+              <li>Hot / Warm / Cold</li>
+              <li>Confidence rating</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="intelligence">
+            <div class="module-tag">Data</div>
+            <span class="module-icon">🔗</span>
+            <h3>Lead Enrichment System</h3>
+            <p>Automatically appends phone numbers, email addresses, websites, location data, industry classification, social profiles, estimated business size, and WhatsApp availability.</p>
+            <ul class="module-features">
+              <li>Contact enrichment</li>
+              <li>WhatsApp detection</li>
+              <li>Business sizing</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="intelligence">
+            <div class="module-tag">Resolution</div>
+            <span class="module-icon">🔍</span>
+            <h3>Identity Resolution Engine</h3>
+            <p>Resolves duplicate or fragmented business records across platforms into unified entities — turning “Mama Nkechi Fashion,” “MN Fashion NG,” and “Mama Nkechi Fashions” into one clean record.</p>
+            <ul class="module-features">
+              <li>Cross-platform dedup</li>
+              <li>Entity unification</li>
+              <li>Name disambiguation</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="delivery">
+            <div class="module-tag">Delivery</div>
+            <span class="module-icon">💬</span>
+            <h3>WhatsApp Delivery System</h3>
+            <p>Daily lead summaries, real-time alerts, export links, and AI-generated outreach suggestions — all delivered directly to WhatsApp Business API. Africa-first distribution.</p>
+            <ul class="module-features">
+              <li>Daily summaries</li>
+              <li>Real-time alerts</li>
+              <li>AI outreach copy</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="delivery">
+            <div class="module-tag">Dashboard</div>
+            <span class="module-icon">📊</span>
+            <h3>Analytics Dashboard</h3>
+            <p>Web-based command center — lead explorer, intent analytics, advanced filtering, export tools, and campaign tracking. Full visibility, full control.</p>
+            <ul class="module-features">
+              <li>Lead explorer</li>
+              <li>Intent analytics</li>
+              <li>CSV export</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+          <div class="module-card fade-in" data-category="developer">
+            <div class="module-tag">Developer</div>
+            <span class="module-icon">⚙️</span>
+            <h3>API & Integrations</h3>
+            <p>Connect to Google Sheets, HubSpot, Zoho CRM, and Mailchimp via native integrations. Full API access for lead retrieval, enrichment, scoring, and webhook automation.</p>
+            <ul class="module-features">
+              <li>REST API</li>
+              <li>HubSpot / Zoho</li>
+              <li>Webhooks</li>
+            </ul>
+            <div class="module-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> What People Say</div>
+          <h2>Trusted by <span class="accent">African</span> Teams</h2>
+          <p class="section-subtitle">Early adopters are already seeing the difference. Here's what they have to say about LeadsGenox Africa.</p>
+        </div>
+        <div class="testimonials-track">
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-quote-mark">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">We spent months trying to configure Apollo.io for the Nigerian market. LeadsGenox gave us better data in the first week — at a fraction of the cost. The WhatsApp delivery alone is a game-changer.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AO</div>
+              <div>
+                <div class="testimonial-name">Adebayo Okonkwo</div>
+                <div class="testimonial-role">Head of Growth, Lagos SaaS Startup</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-quote-mark">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">Finally, a lead tool that understands African businesses. The intent scoring is remarkably accurate for our market — we've doubled our meeting booking rate since switching.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">FK</div>
+              <div>
+                <div class="testimonial-name">Fatima Khalid</div>
+                <div class="testimonial-role">Marketing Director, Nairobi Agency</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-quote-mark">“</div>
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">As a real estate firm in Accra, finding reliable business leads was nearly impossible. LeadsGenox surfaces leads we never knew existed — including informal businesses other platforms ignore completely.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">KM</div>
+              <div>
+                <div class="testimonial-name">Kwame Mensah</div>
+                <div class="testimonial-role">Commercial Director, Accra Real Estate Group</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TARGET USERS -->
+    <section id="users">
+      <div class="container">
+        <div class="users-layout">
+          <div class="users-left">
+            <div class="section-eyebrow"><span class="dot"></span> Who It's For</div>
+            <h2>Built for <span class="accent">Every African</span> Business Team</h2>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-top:18px">From the solopreneur in Enugu to the enterprise growth team in Lagos — LeadsGenox Africa is designed to scale with you, at pricing that reflects your reality.</p>
+          </div>
+          <div class="users-right">
+            <div class="user-tile fade-in">
+              <span class="user-emoji">🏢</span>
+              <div class="user-category">Primary Users</div>
+              <h4>SMEs & Growth Teams</h4>
+              <p>Sales teams, SaaS startups, and marketing agencies who need accurate local business intelligence without global tool pricing.</p>
+              <ul class="user-list">
+                <li>SMEs & Startups</li>
+                <li>Marketing Agencies</li>
+                <li>Sales Teams</li>
+                <li>SaaS Companies</li>
+              </ul>
+            </div>
+            <div class="user-tile fade-in">
+              <span class="user-emoji">🏗️</span>
+              <div class="user-category">Sector Specific</div>
+              <h4>Industry Verticals</h4>
+              <p>Real estate agents, logistics companies, freelancers, and consultants with deep prospecting needs in specific African industries.</p>
+              <ul class="user-list">
+                <li>Real Estate</li>
+                <li>Logistics</li>
+                <li>Freelancers</li>
+                <li>Consultants</li>
+              </ul>
+            </div>
+            <div class="user-tile fade-in">
+              <span class="user-emoji">📈</span>
+              <div class="user-category">Secondary Users</div>
+              <h4>Growth Professionals</h4>
+              <p>Recruiters, growth marketers, business analysts, and venture-backed startups running structured lead acquisition programs.</p>
+              <ul class="user-list">
+                <li>Recruiters</li>
+                <li>Growth Marketers</li>
+                <li>Business Analysts</li>
+                <li>VC-Backed Startups</li>
+              </ul>
+            </div>
+            <div class="user-tile enterprise fade-in">
+              <div>
+                <span class="user-emoji">🏦</span>
+                <div class="user-category">Enterprise</div>
+                <h4>Large Organizations</h4>
+                <p>Banks, telecoms, and corporations needing market intelligence at scale.</p>
+              </div>
+              <div class="enterprise-divider"></div>
+              <div>
+                <ul class="user-list">
+                  <li>Commercial Banks</li>
+                  <li>Telecom Companies</li>
+                  <li>Large Corporations</li>
+                  <li>Market Intelligence Firms</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:48px">
+          <div class="section-eyebrow"><span class="dot"></span> Pricing</div>
+          <h2>Start Free. <span class="accent">Scale</span> When Ready.</h2>
+          <p class="section-subtitle">Naira-based pricing built for African businesses. No USD conversion surprises, ever.</p>
+        </div>
+        <div class="beta-banner fade-in">
+          <div class="beta-icon">🛡️</div>
+          <div class="beta-text"><strong>Beta Launch:</strong> Only the Free Plan is currently active. All paid tiers are reserved for post-beta rollout following market validation and platform stability testing. Join free today and lock in early-adopter rates.</div>
+          <span class="nav-badge">Beta Mode</span>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card active fade-in">
+            <div class="price-status status-active">● Active</div>
+            <div class="price-tier">Free Plan</div>
+            <div class="price-val free">₦0</div>
+            <div class="price-period">/ month, forever</div>
+            <ul class="price-features">
+              <li>Limited daily lead access</li>
+              <li>Basic lead discovery</li>
+              <li>Simplified intent scoring</li>
+              <li>WhatsApp daily summary</li>
+              <li>View-only dashboard</li>
+              <li class="disabled">CRM integrations</li>
+              <li class="disabled">API access</li>
+              <li class="disabled">Full export</li>
+            </ul>
+            <a href="#cta" class="price-cta active-cta">Start Free Now</a>
+          </div>
+          <div class="price-card inactive fade-in">
+            <div class="price-status status-soon">Coming Soon</div>
+            <div class="price-tier">Starter</div>
+            <div class="price-val">₦15k</div>
+            <div class="price-period">/ month</div>
+            <ul class="price-features">
+              <li>Increased lead limits</li>
+              <li>Full intent scoring</li>
+              <li>Basic enrichment</li>
+              <li>CSV export</li>
+              <li>WhatsApp delivery</li>
+            </ul>
+            <a class="price-cta soon-cta">Coming Soon</a>
+          </div>
+          <div class="price-card inactive fade-in">
+            <div class="price-status status-soon">Coming Soon</div>
+            <div class="price-tier">Growth</div>
+            <div class="price-val">₦50k</div>
+            <div class="price-period">/ month</div>
+            <ul class="price-features">
+              <li>Full enrichment</li>
+              <li>CRM integrations</li>
+              <li>Advanced filtering</li>
+              <li>Bulk export</li>
+              <li>AI recommendations</li>
+            </ul>
+            <a class="price-cta soon-cta">Coming Soon</a>
+          </div>
+          <div class="price-card inactive fade-in">
+            <div class="price-status status-soon">Coming Soon</div>
+            <div class="price-tier">Agency</div>
+            <div class="price-val">₦120k</div>
+            <div class="price-period">/ month</div>
+            <ul class="price-features">
+              <li>Multi-client workspace</li>
+              <li>Team collaboration</li>
+              <li>Advanced analytics</li>
+              <li>API access (limited)</li>
+            </ul>
+            <a class="price-cta soon-cta">Coming Soon</a>
+          </div>
+          <div class="price-card inactive fade-in">
+            <div class="price-status status-soon">Coming Soon</div>
+            <div class="price-tier">Enterprise</div>
+            <div class="price-val" style="font-size:24px;color:var(--text-secondary)">Custom</div>
+            <div class="price-period">tailored pricing</div>
+            <ul class="price-features">
+              <li>Full API access</li>
+              <li>Dedicated infra</li>
+              <li>White-label options</li>
+              <li>Custom datasets</li>
+              <li>SLA support</li>
+            </ul>
+            <a class="price-cta soon-cta">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- COMPETITIVE ADVANTAGE -->
+    <section id="advantage">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> Why Us</div>
+          <h2>Built <span class="accent">Different.</span><br>For Africa.</h2>
+          <p class="section-subtitle">Five structural advantages that no global competitor can replicate without starting over from scratch.</p>
+        </div>
+        <div class="advantage-grid fade-in">
+          <div class="adv-card">
+            <span class="adv-icon">🌍</span>
+            <h4>Africa-Native Data Modeling</h4>
+            <p>Trained on African business patterns, informal sector signals, and local behavioral data — not Western datasets retrofitted for our markets.</p>
+          </div>
+          <div class="adv-card">
+            <span class="adv-icon">💬</span>
+            <h4>WhatsApp-First Distribution</h4>
+            <p>Leads delivered where African business actually happens — on WhatsApp, with AI-generated outreach copy ready to send.</p>
+          </div>
+          <div class="adv-card">
+            <span class="adv-icon">₦</span>
+            <h4>Naira-Based Pricing</h4>
+            <p>No USD conversion. No forex exposure. Pricing that respects the economic reality of African SMEs and growth teams.</p>
+          </div>
+          <div class="adv-card">
+            <span class="adv-icon">🏪</span>
+            <h4>Informal Sector Coverage</h4>
+            <p>The first platform to systematically index and score semi-formal and informal African businesses — the invisible majority.</p>
+          </div>
+          <div class="adv-card">
+            <span class="adv-icon">🎯</span>
+            <h4>African Intent Scoring</h4>
+            <p>Buying signals calibrated for African business cycles — expansion announcements, local hiring spikes, and regional digital activity.</p>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison-wrap fade-in">
+          <div class="section-center" style="margin-bottom:32px">
+            <div class="section-eyebrow"><span class="dot"></span> Comparison</div>
+            <h2>How We <span class="accent">Compare</span></h2>
+          </div>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="highlight">LeadsGenox Africa</th>
+                <th>Apollo.io</th>
+                <th>ZoomInfo</th>
+                <th>Hunter.io</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>African Business Data</td><td class="highlight"><span class="check-yes">✓ Extensive</span></td><td><span class="check-no">Limited</span></td><td><span class="check-no">Minimal</span></td><td><span class="check-no">None</span></td></tr>
+              <tr><td>Informal Sector Coverage</td><td class="highlight"><span class="check-yes">✓ Yes</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td></tr>
+              <tr><td>WhatsApp Delivery</td><td class="highlight"><span class="check-yes">✓ Native</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td></tr>
+              <tr><td>Naira Pricing</td><td class="highlight"><span class="check-yes">✓ ₦ NGN</span></td><td><span class="check-no">USD only</span></td><td><span class="check-no">USD only</span></td><td><span class="check-no">USD only</span></td></tr>
+              <tr><td>Africa-Native Intent Scoring</td><td class="highlight"><span class="check-yes">✓ Yes</span></td><td><span class="check-no">✗</span></td><td><span class="check-partial">Partial</span></td><td><span class="check-no">✗</span></td></tr>
+              <tr><td>Identity Resolution</td><td class="highlight"><span class="check-yes">✓ Cross-Platform</span></td><td><span class="check-no">✗</span></td><td><span class="check-partial">Partial</span></td><td><span class="check-no">✗</span></td></tr>
+              <tr><td>CRM Integrations</td><td class="highlight"><span class="check-yes">✓ HubSpot, Zoho</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-partial">Limited</span></td></tr>
+              <tr><td>Free Tier</td><td class="highlight"><span class="check-yes">✓ ₦0/mo</span></td><td><span class="check-partial">Limited</span></td><td><span class="check-no">✗</span></td><td><span class="check-partial">Limited</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:80px">
+          <div class="section-eyebrow"><span class="dot"></span> Product Roadmap</div>
+          <h2>Where We're <span class="accent">Going</span></h2>
+          <p class="section-subtitle">Three focused phases from MVP validation to continent-wide market intelligence infrastructure.</p>
+        </div>
+        <div class="roadmap-track">
+          <div class="roadmap-item fade-in">
+            <div class="roadmap-content">
+              <h3>Phase 1 — MVP Launch</h3>
+              <ul class="roadmap-feature-list rf-done">
+                <li>Core lead discovery engine</li>
+                <li>Basic AI intent scoring</li>
+                <li>WhatsApp delivery system</li>
+                <li>Simple analytics dashboard</li>
+                <li>CSV export functionality</li>
+                <li>Free plan beta access</li>
+              </ul>
+            </div>
+            <div class="roadmap-dot">1</div>
+            <div class="roadmap-phase">
+              <div class="phase-label">Phase One</div>
+              <div class="phase-title">MVP</div>
+              <div class="phase-status">⬤ In Progress</div>
+            </div>
+          </div>
+          <div class="roadmap-item fade-in">
+            <div class="roadmap-phase">
+              <div class="phase-label">Phase Two</div>
+              <div class="phase-title">SCALE</div>
+              <div class="phase-status" style="color:var(--gold)">◯ Upcoming</div>
+            </div>
+            <div class="roadmap-dot">2</div>
+            <div class="roadmap-content">
+              <h3>Phase 2 — Growth Platform</h3>
+              <ul class="roadmap-feature-list">
+                <li>Full AI lead enrichment pipeline</li>
+                <li>CRM integrations (HubSpot, Zoho)</li>
+                <li>Agency multi-client workspace</li>
+                <li>Advanced filtering and segmentation</li>
+                <li>Paid subscription tier activation</li>
+                <li>Team collaboration features</li>
+              </ul>
+            </div>
+          </div>
+          <div class="roadmap-item fade-in">
+            <div class="roadmap-content">
+              <h3>Phase 3 — Intelligence Infrastructure</h3>
+              <ul class="roadmap-feature-list">
+                <li>Predictive market analytics engine</li>
+                <li>Market intelligence dashboards</li>
+                <li>Full API ecosystem and marketplace</li>
+                <li>Multi-country African expansion</li>
+                <li>White-label enterprise solutions</li>
+                <li>AI SDR agent capabilities</li>
+              </ul>
+            </div>
+            <div class="roadmap-dot">3</div>
+            <div class="roadmap-phase">
+              <div class="phase-label">Phase Three</div>
+              <div class="phase-title">INFRA</div>
+              <div class="phase-status" style="color:var(--text-muted)">◯ Future</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- METRICS -->
+    <section id="metrics">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> Success Metrics</div>
+          <h2>How We <span class="accent">Measure</span> Impact</h2>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card fade-in">
+            <div class="metric-icon">📈</div>
+            <h4>Monthly Recurring Revenue</h4>
+            <p>MRR growth tracked from paid tier activation — our primary commercial health indicator through Starter, Growth, and Agency plan adoption.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="30%"></div></div>
+          </div>
+          <div class="metric-card fade-in">
+            <div class="metric-icon">🎯</div>
+            <h4>Lead Accuracy Rate</h4>
+            <p>The percentage of delivered leads that contain verified, accurate business contact data — our core quality signal and key differentiator.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="85%"></div></div>
+          </div>
+          <div class="metric-card fade-in">
+            <div class="metric-icon">💡</div>
+            <h4>Lead Conversion Rate</h4>
+            <p>The share of intent-scored leads that users successfully convert to meetings or customers — validating the real-world accuracy of our scoring models.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="55%"></div></div>
+          </div>
+          <div class="metric-card fade-in">
+            <div class="metric-icon">🔄</div>
+            <h4>User Retention Rate</h4>
+            <p>Month-over-month user retention across free and paid tiers — the clearest signal of genuine platform value and product-market fit.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="70%"></div></div>
+          </div>
+          <div class="metric-card fade-in">
+            <div class="metric-icon">⚙️</div>
+            <h4>API Usage Volume</h4>
+            <p>Monthly API call volume from Agency and Enterprise customers — a leading indicator of platform stickiness and integration depth.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="20%"></div></div>
+          </div>
+          <div class="metric-card fade-in">
+            <div class="metric-icon">🌍</div>
+            <h4>Geographic Expansion</h4>
+            <p>Number of distinct African markets with active users — tracking our progress from Nigeria-first launch to continent-wide lead intelligence coverage.</p>
+            <div class="metric-bar"><div class="metric-bar-fill" style="width:0%" data-width="15%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> System Architecture</div>
+          <h2>Enterprise-Grade <span class="accent">Infrastructure</span></h2>
+          <p class="section-subtitle">Cloud-native, distributed, and secure — built to scale from launch to continental intelligence platform.</p>
+        </div>
+        <div class="arch-grid fade-in">
+          <div class="arch-layer">
+            <div class="arch-layer-label">🔄 Data Ingestion</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#F5A623"></span>Web Scrapers</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#F5A623"></span>Social API Connectors</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#F5A623"></span>Directory Crawlers</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#F5A623"></span>Queue System</div>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-label">🧠 AI Processing</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#00C9B1"></span>Normalization Engine</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#00C9B1"></span>Intent Scoring Model</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#00C9B1"></span>Enrichment Pipeline</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#00C9B1"></span>Identity Resolution</div>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-label">📤 Delivery Layer</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#FF8C42"></span>WhatsApp Business API</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#FF8C42"></span>Dashboard Frontend</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#FF8C42"></span>API Gateway</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#FF8C42"></span>CRM Webhooks</div>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-label">🔐 Security</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#8B74FF"></span>JWT Authentication</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#8B74FF"></span>Role-Based Access</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#8B74FF"></span>Encrypted Storage</div>
+            <div class="arch-component"><span class="arch-dot" style="background:#8B74FF"></span>NDPA Compliance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-center" style="margin-bottom:64px">
+          <div class="section-eyebrow"><span class="dot"></span> FAQ</div>
+          <h2>Frequently Asked <span class="accent">Questions</span></h2>
+          <p class="section-subtitle">Everything you need to know about LeadsGenox Africa — from data sources to compliance.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>What is LeadsGenox Africa?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>LeadsGenox Africa is an AI-powered lead generation and business intelligence platform built specifically for African markets. It discovers, scores, enriches, and delivers high-intent business leads across 54 African countries, with a focus on markets that global tools like Apollo.io and ZoomInfo fail to serve effectively.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>How is LeadsGenox different from Apollo.io or ZoomInfo?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Unlike global tools, LeadsGenox Africa is built from the ground up for African markets. We cover informal and semi-formal businesses that other platforms ignore, deliver leads via WhatsApp (not just email), price in Naira (not USD), and use AI scoring models trained on African business behavior and buying signals.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Where does the lead data come from?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>We collect publicly available business data from LinkedIn, Instagram, Facebook, TikTok, X (Twitter), Google Business listings, local African directories, and public websites. Our AI crawlers and scrapers systematically index these sources to surface relevant African business leads.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Is the Free Plan really free?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Yes, the Free Plan is completely free — ₦0 per month, forever. It includes limited daily lead access, basic discovery, simplified intent scoring, WhatsApp daily summaries, and a view-only dashboard. No credit card required. No hidden fees.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>How does the intent scoring work?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Our Intent Scoring Engine evaluates each lead on a 0–100 scale based on signals like hiring activity, advertising spend, business growth indicators, content engagement, expansion announcements, and social media activity spikes — all calibrated specifically for African market patterns and business cycles.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Is my data safe and compliant?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Absolutely. We comply with the Nigeria Data Protection Act (NDPA) and GDPR where applicable. Our platform uses JWT authentication, role-based access control, encrypted data storage, and HTTPS enforcement. We also provide opt-out mechanisms, data deletion request handling, and full audit logs.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>How does WhatsApp delivery work?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Leads are delivered directly to your WhatsApp Business inbox via the WhatsApp Business API. You receive daily lead summaries, real-time alerts for hot leads, export links, and AI-generated outreach suggestions — all in the messaging app that African businesses already use every day.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>When will paid plans be available?</span><span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Paid plans (Starter at ₦15k, Growth at ₦50k, Agency at ₦120k, and Enterprise with custom pricing) will be activated after the beta phase, once we've validated the platform with real users and ensured stability. Join the free beta today to lock in early-adopter rates.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <section id="cta">
+      <div class="container">
+        <div class="cta-inner fade-in">
+          <div class="section-eyebrow" style="justify-content:center"><span class="dot"></span> Early Access</div>
+          <h2>Africa's Most <span class="accent">Intelligent</span><br>Lead Platform Is Here</h2>
+          <p>Join the beta — completely free. Be the first to access AI-scored, WhatsApp-delivered African business leads before the paid rollout begins.</p>
+          <div class="cta-actions">
+            <a href="#" class="btn-primary">
+              <span>Get Free Access Now</span>
+              <span>→</span>
+            </a>
+            <a href="mailto:orkadimaglobal@gmail.com" class="btn-secondary">
+              <span>Email Us</span>
+            </a>
+            <a href="tel:+2347084627682" class="btn-secondary">
+              <span>Call Us</span>
+            </a>
+          </div>
+          <p class="cta-note">No credit card. No commitment. NDPA compliant. · Owned by Orkadima AfriTech Ltd (RC 9472742)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="nav-logo">
+              <div>
+                <div class="nav-logo-text-main">Leads<span class="gold">Genox</span> Africa</div>
+                <div class="nav-logo-sub">by Orkadima AfriTech Ltd</div>
+              </div>
+            </div>
+            <p>Africa's AI-powered lead intelligence platform. Discover, score, enrich, and convert high-intent business leads across African markets — starting free, scaling fearlessly.</p>
+            <p style="margin-top:16px;font-size:12px;color:var(--text-muted);line-height:1.8">
+              <a href="mailto:orkadimaglobal@gmail.com" style="color:var(--gold);text-decoration:underline">orkadimaglobal@gmail.com</a><br>
+              <a href="tel:+2347084627682" style="color:var(--text-secondary);text-decoration:underline">+234 708 462 7682</a>
+            </p>
+          </div>
+          <div class="footer-col">
+            <h5>Platform</h5>
+            <ul>
+              <li><a href="#modules">Lead Discovery</a></li>
+              <li><a href="#modules">Intent Scoring</a></li>
+              <li><a href="#modules">Enrichment</a></li>
+              <li><a href="#modules">WhatsApp Delivery</a></li>
+              <li><a href="#modules">Dashboard</a></li>
+              <li><a href="#modules">API & Integrations</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <ul>
+              <li><a href="#">About Orkadima</a></li>
+              <li><a href="#roadmap">Product Roadmap</a></li>
+              <li><a href="#">Press & Media</a></li>
+              <li><a href="#">Investors</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Legal</h5>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">NDPA Compliance</a></li>
+              <li><a href="#">Data Deletion</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 <span class="gold">Orkadima AfriTech Ltd</span>. All rights reserved. RC 9472742. Incorporated in Nigeria.</p>
+          <div class="footer-badges">
+            <span class="footer-badge">NDPA Compliant</span>
+            <span class="footer-badge">GDPR Ready</span>
+            <span class="footer-badge">CAC Registered</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div><!-- end .wrapper -->
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner">
+    <div class="cookie-text">We use cookies to enhance your experience. By continuing, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Cookie Policy</a>.</div>
+    <button class="cookie-btn cookie-accept" id="cookie-accept">Accept</button>
+    <button class="cookie-btn cookie-decline" id="cookie-decline">Decline</button>
+  </div>
+
+  <script>
+    /* ── LOADING SCREEN ─────────────────────────────────────── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2000);
+    });
+
+    /* ── GRID CANVAS ─────────────────────────────────────────── */
+    const canvas = document.getElementById('grid-canvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cellSize = 52;
+      ctx.strokeStyle = 'rgba(245,166,35,0.06)';
+      ctx.lineWidth = 0.5;
+      for (let x = 0; x <= canvas.width; x += cellSize) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y <= canvas.height; y += cellSize) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(245,166,35,0.1)';
+      for (let x = 0; x <= canvas.width; x += cellSize) {
+        for (let y = 0; y <= canvas.height; y += cellSize) {
+          ctx.beginPath(); ctx.arc(x, y, 1.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    drawGrid();
+    window.addEventListener('resize', drawGrid);
+
+    /* ── SCROLL PROGRESS BAR ─────────────────────────────────── */
+    const scrollProgress = document.getElementById('scroll-progress');
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = progress + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    /* ── NAV SCROLL STATE ────────────────────────────────────── */
+    const nav = document.querySelector('nav');
+    function updateNav() {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+
+    /* ── MOBILE MENU ─────────────────────────────────────────── */
+    const hamburger = document.querySelector('.nav-hamburger');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function toggleMobileMenu() {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      hamburger.classList.toggle('active', isOpen);
+      mobileDrawer.setAttribute('aria-hidden', !isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+    hamburger.addEventListener('click', toggleMobileMenu);
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileDrawer.classList.contains('open')) toggleMobileMenu();
+      });
+    });
+
+    /* ── SCROLL ANIMATIONS ───────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .problem-item').forEach(el => observer.observe(el));
+
+    /* ── ANIMATED COUNTERS ───────────────────────────────────── */
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      if (isNaN(target)) return;
+      const duration = 1500;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(update);
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    /* ── THEME TOGGLE (DAY/NIGHT) ──────────────────────────── */
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    function getPreferredTheme() {
+      const stored = localStorage.getItem('theme');
+      if (stored) return stored;
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      // Re-draw grid for theme opacity
+      if (typeof drawGrid === 'function') drawGrid();
+    }
+    setTheme(getPreferredTheme());
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // Mobile toggle sync
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    if (themeToggleMobile) {
+      themeToggleMobile.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-theme') || 'dark';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    }
+    // Listen for system preference changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light');
+    });
+
+    /* ── METRIC BARS ─────────────────────────────────────────── */
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target.querySelector('.metric-bar-fill');
+          if (fill) {
+            const target = fill.getAttribute('data-width');
+            setTimeout(() => { fill.style.width = target; }, 200);
+          }
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.metric-card').forEach(el => barObserver.observe(el));
+
+    /* ── FAQ ACCORDION ───────────────────────────────────────── */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ── MODULE FILTER TABS ──────────────────────────────────── */
+    document.querySelectorAll('.mod-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mod-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.getAttribute('data-filter');
+        document.querySelectorAll('.module-card').forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ── PARALLAX AMBIENT ────────────────────────────────────── */
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      const amb = document.querySelector('.hero-ambient');
+      const amb2 = document.querySelector('.hero-ambient-2');
+      if (amb) amb.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px)`;
+      if (amb2) amb2.style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+    });
+
+    /* ── LIVE FEED ROTATION ──────────────────────────────────── */
+    const leads = [
+      { init: 'TF', name: 'TechFoundry Lagos', detail: 'SaaS · Lagos Island · LinkedIn', score: 94, cat: 'HOT', cls: 'hot', sc: 'score-hot', bg: 'rgba(245,166,35,0.12)', col: 'var(--gold)' },
+      { init: 'AS', name: 'Afro Style Boutique', detail: 'Fashion · Abuja · Instagram', score: 77, cat: 'WARM', cls: 'warm', sc: 'score-warm', bg: 'rgba(255,140,66,0.12)', col: 'var(--orange)' },
+      { init: 'GT', name: 'GreenTract Farms', detail: 'AgriTech · Kano · Google', score: 52, cat: 'WARM', cls: 'cold', sc: 'score-cold', bg: 'rgba(0,201,177,0.1)', col: 'var(--teal)' },
+      { init: 'NE', name: 'NovEdge Consulting', detail: 'Consulting · PH · LinkedIn', score: 88, cat: 'HOT', cls: 'hot', sc: 'score-hot', bg: 'rgba(245,166,35,0.12)', col: 'var(--gold)' },
+      { init: 'DM', name: 'DigiMart Abuja', detail: 'eCommerce · Abuja · Facebook', score: 91, cat: 'HOT', cls: 'hot', sc: 'score-hot', bg: 'rgba(245,166,35,0.12)', col: 'var(--gold)' },
+      { init: 'PH', name: 'PharmaHub Nigeria', detail: 'Health · Lagos · LinkedIn', score: 68, cat: 'WARM', cls: 'warm', sc: 'score-warm', bg: 'rgba(255,140,66,0.12)', col: 'var(--orange)' },
+    ];
+    let currentOffset = 0;
+    setInterval(() => {
+      const items = document.querySelectorAll('.lead-item');
+      if (!items.length) return;
+      currentOffset = (currentOffset + 1) % leads.length;
+      const lead = leads[(currentOffset + 3) % leads.length];
+      const last = items[items.length - 1];
+      last.style.opacity = '0';
+      last.style.transform = 'translateX(-20px)';
+      setTimeout(() => {
+        last.querySelector('.lead-avatar').style.background = lead.bg;
+        last.querySelector('.lead-avatar').style.color = lead.col;
+        last.querySelector('.lead-avatar').textContent = lead.init;
+        last.querySelector('.lead-name').textContent = lead.name;
+        last.querySelector('.lead-detail').textContent = lead.detail;
+        last.querySelector('.score-val').className = `score-val ${lead.sc}`;
+        last.querySelector('.score-val').textContent = lead.score;
+        last.querySelector('.score-badge').className = `score-badge ${lead.cls}`;
+        last.querySelector('.score-badge').textContent = lead.cat;
+        last.style.opacity = '1';
+        last.style.transform = 'translateX(0)';
+      }, 400);
+    }, 3000);
+
+    /* ── BACK TO TOP ─────────────────────────────────────────── */
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ── COOKIE BANNER ───────────────────────────────────────── */
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (localStorage.getItem('cookieConsent')) {
+      cookieBanner.classList.add('hidden');
+    }
+    document.getElementById('cookie-accept').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'accepted');
+      cookieBanner.classList.add('hidden');
+    });
+    document.getElementById('cookie-decline').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent', 'declined');
+      cookieBanner.classList.add('hidden');
+    });
+
+    /* ── STAGGER CHILDREN ────────────────────────────────────── */
+    document.querySelectorAll('.modules-grid .module-card, .metrics-grid .metric-card, .pricing-grid .price-card, .testimonials-track .testimonial-card').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.07}s`;
+    });
+  </script>
+</body>
+</html>
